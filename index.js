@@ -12,7 +12,12 @@
  * sumDouble(5, 5); // 20
  */
 export function sumDouble(num1, num2) {
-  /* TODO */
+  let sum = num1 + num2;
+  if (num1 === num2) {
+    return sum * 2;
+  } else {
+    return sum;
+  }
 }
 
 /**
@@ -28,7 +33,13 @@ export function sumDouble(num1, num2) {
  * makes10(4, 4); // false
  */
 export function makes10(num1, num2) {
-  /* TODO */
+  let result = false;
+  let constant = 10;
+  if (num1 === constant || num2 === constant || num1 + num2 === constant) {
+    return !result;
+  } else {
+    return result;
+  }
 }
 
 /**
@@ -46,7 +57,18 @@ export function makes10(num1, num2) {
  * near100(105, 10); // true
  */
 export function near100(n, distance) {
-  /* TODO */
+  let result = false;
+  let constant = 100;
+  let absoluteValue = Math.abs(n);
+  let atUpper = constant + distance;
+  let atLower = constant - distance;
+
+  if (absoluteValue === atUpper || absoluteValue === atLower) {
+    return !result;
+  } else if (absoluteValue > atLower && absoluteValue < atUpper) {
+    return !result;
+  }
+  return result;
 }
 
 /**
@@ -63,7 +85,20 @@ export function near100(n, distance) {
  * isMultiple35(7); // false
  */
 export function isMultiple35(n) {
-  /* TODO */
+  let multiple3 = n % 3;
+  let multiple5 = n % 5;
+  let anynumMultiple = 0;
+  let result = false;
+
+  if (
+    n === anynumMultiple ||
+    multiple3 === anynumMultiple ||
+    multiple5 === anynumMultiple
+  ) {
+    return !result;
+  } else {
+    return result;
+  }
 }
 
 /**
@@ -81,7 +116,15 @@ export function isMultiple35(n) {
  * shareLastDigit(10, 21); // false
  */
 export function shareLastDigit(num1, num2) {
-  /* TODO */
+  const findTheDigit1 = Math.abs(num1) % 10;
+  const findTheDigit2 = Math.abs(num2) % 10;
+  const result = false;
+
+  if (findTheDigit1 === findTheDigit2) {
+    return !result;
+  } else {
+    return result;
+  }
 }
 
 /**
@@ -98,7 +141,16 @@ export function shareLastDigit(num1, num2) {
  * isColdAndHot(10, 50); // false
  */
 export function isColdAndHot(temp1, temp2) {
-  /* TODO */
+  let result = false;
+  let LOW_TEMP = 0;
+  let HIGH_TEMP = 100;
+  let firstTrue = temp1 < LOW_TEMP && temp2 > HIGH_TEMP;
+  let secondTrue = temp1 > HIGH_TEMP && temp2 < LOW_TEMP;
+
+  if (firstTrue || secondTrue) {
+    return !result;
+  }
+  return result;
 }
 
 /**
@@ -114,7 +166,7 @@ export function isColdAndHot(temp1, temp2) {
  * makeABBA("a", "b"); // "abba"
  */
 export function makeABBA(A, B) {
-  /* TODO */
+  return `${A}${B}${B}${A}`;
 }
 
 /**
@@ -135,7 +187,11 @@ export function makeABBA(A, B) {
  * makeSLS("a", "abc"); // "aabca"
  */
 export function makeSLS(str1, str2) {
-  /* TODO */
+  if (str1.length > str2.length) {
+    return `${str2}${str1}${str2}`;
+  } else {
+    return `${str1}${str2}${str1}`;
+  }
 }
 
 /**
@@ -156,7 +212,20 @@ export function makeSLS(str1, str2) {
  * canEnterClub(5, 5); // 1
  */
 export function canEnterClub(you, date) {
-  /* TODO */
+  let no = 0;
+  let maybe = 1;
+  let yes = 2;
+  let stylishYou = you >= 8;
+  let stylishDate = date >= 8;
+  let unStylishYou = you <= 2;
+  let unStylishDate = date <= 2;
+
+  if (unStylishYou || unStylishDate) {
+    return no;
+  } else if (stylishYou || stylishDate) {
+    return yes;
+  }
+  return maybe;
 }
 
 /**
@@ -177,5 +246,12 @@ export function canEnterClub(you, date) {
  * shouldAnswerPhone(true, true, false); // true
  */
 export function shouldAnswerPhone(isMorning, isBoss, isAsleep) {
-  /* TODO */
+  let answer = false;
+
+  if (!isMorning && !isAsleep) {
+    return !answer;
+  } else if (isMorning && isBoss && !isAsleep) {
+    return !answer;
+  }
+  return answer;
 }
